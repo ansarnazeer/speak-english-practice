@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speak60 — 60-Second English Speaking Practice</title>
+  <meta name="description" content="Pick a topic, speak for 60 seconds, get instant feedback on pronunciation, fluency, vocabulary and grammar with an estimated IELTS band.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="appBar">
+      <div class="logo">🎙️ Speak60</div>
+      <div id="streakChip" class="streakChip">🔥 0 days</div>
+    </header>
+
+    <!-- HOME -->
+    <section id="screen-home" class="screen">
+      <h1>Ready to speak?</h1>
+      <p class="sub">One minute a day. Instant feedback. Real progress.</p>
+
+      <div class="goalCard">
+        <div class="goalRingWrap">
+          <svg viewBox="0 0 200 200" class="ringSvg">
+            <circle cx="100" cy="100" r="84" class="ringBg"></circle>
+            <circle cx="100" cy="100" r="84" class="ringFg" id="goalRing"></circle>
+          </svg>
+          <div id="goalText" class="goalText"><strong>0/3</strong><span>speeches today</span></div>
+        </div>
+        <div>
+          <h2>Daily goal</h2>
+          <p class="small">Finish 3 one-minute speeches today to keep your streak alive.</p>
+          <button id="startPracticeBtn" type="button" class="primary big">▶ Start speaking</button>
+        </div>
+      </div>
+
+      <div id="homeStats" class="statsGrid"></div>
+
+      <h2 class="sectionTitle">Choose a topic</h2>
+      <div id="categoryRow" class="chipRow"></div>
+      <div id="topicGrid" class="topicGrid"></div>
+    </section>
+
+    <!-- PRACTICE / RECORDING -->
+    <section id="screen-practice" class="screen">
+      <div class="row">
+        <span id="practiceCategory" class="topicCat"></span>
+        <button id="shuffleBtn" type="button" class="ghost">🔀 Shuffle topic</button>
+      </div>
+      <h1 id="practiceTopic" class="cueTitle"></h1>
+      <p class="small">You should say:</p>
+      <ul id="practicePoints" class="points"></ul>
+
+      <div class="timerWrap">
+        <svg viewBox="0 0 200 200" class="ringSvg big">
+          <circle cx="100" cy="100" r="84" class="ringBg"></circle>
+          <circle cx="100" cy="100" r="84" class="ringFg timer" id="timerRing"></circle>
+        </svg>
+        <div id="timerText" class="timerText" aria-live="polite">1:00</div>
+      </div>
+
+      <div id="waveform" class="waveform" aria-hidden="true"></div>
+
+      <div class="row centerRow">
+        <button id="micBtn" type="button" class="micBtn" aria-label="Start recording">🎤</button>
+        <button id="stopBtn" type="button" class="danger" disabled>■ Stop</button>
+      </div>
+      <p id="status" class="small center" aria-live="polite">Tap the mic and speak for one minute.</p>
+      <p id="micNote" class="small center"></p>
+
+      <label class="small" for="accentSelect">Recognition accent
+        <select id="accentSelect">
+          <option value="en-IN" selected>English (India)</option>
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+        </select>
+      </label>
+
+      <label for="transcript"><strong>Live transcript</strong>
+        <span class="small">(or type/paste what you said)</span></label>
+      <textarea id="transcript" rows="6" placeholder="Your words will appear here as you speak…"></textarea>
+      <div class="row">
+        <label class="small" for="durationInput">Speaking time (seconds)
+          <input id="durationInput" type="number" min="1" max="600" value="60">
+        </label>
+        <button id="analyzeBtn" type="button" class="primary">Get feedback →</button>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="screen-feedback" class="screen">
+      <h1>Your feedback 🎉</h1>
+      <div id="feedbackBody">
+        <p class="small">Finish a speech and your feedback will appear here.</p>
+      </div>
+      <div class="row">
+        <button id="againBtn" type="button" class="primary big">↻ Practise again</button>
+        <button id="homeBtn" type="button" class="ghost">Home</button>
+      </div>
+    </section>
+
+    <!-- AI TUTOR -->
+    <section id="screen-tutor" class="screen">
+      <h1>AI Tutor 💬</h1>
+      <p class="sub">IELTS Part 1 style conversation practice. Answer in full sentences.</p>
+      <div id="chatBox" class="chatBox"></div>
+      <div class="chatRow">
+        <input id="chatInput" type="text" placeholder="Type your answer…" autocomplete="off">
+        <button id="chatSendBtn" type="button" class="primary">Send</button>
+      </div>
+      <p class="small">Local practice tutor — connect an LLM API for a fully conversational version (see README).</p>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="screen-progress" class="screen">
+      <h1>Your progress 📈</h1>
+      <div id="progressStats" class="statsGrid"></div>
+      <h2 class="sectionTitle">Recent bands</h2>
+      <div id="chart" class="chart"></div>
+      <div class="row">
+        <h2 class="sectionTitle">History</h2>
+        <button id="clearHistoryBtn" type="button" class="ghost">Clear</button>
+      </div>
+      <ul id="historyList" class="history"></ul>
+    </section>
+
+    <nav class="bottomNav">
+      <button type="button" class="navBtn active" data-screen="home">🏠<span>Home</span></button>
+      <button type="button" class="navBtn" data-screen="practice">🎤<span>Speak</span></button>
+      <button type="button" class="navBtn" data-screen="tutor">💬<span>Tutor</span></button>
+      <button type="button" class="navBtn" data-screen="progress">📈<span>Progress</span></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
